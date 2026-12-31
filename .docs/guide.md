@@ -133,14 +133,16 @@ wheel exactly as if pilot mode didn't exist.
   either opens what you're on or fires at something in range - don't
   compress this back into a vague "open/fire"), and a reassurance that mouse
   and scrolling still work normally (important since pilot mode auto-starts;
-  non-gamers shouldn't feel like control was taken away from them). It does
-  not fade on a timer - stays visible until the player accumulates
-  `HINT_DISMISS_MS` (10s) of real time actually holding W/A/S/D, tracked via
-  per-frame delta time, not wall-clock time since load. `start()` resets both
-  `wasdActiveMs` and `hintDismissed` every time (including manual
-  relaunch via the toggle), so landing and flying again always shows the
-  hint fresh with its own 10s window - don't let that regress to "once per
-  page load" again.
+  non-gamers shouldn't feel like control was taken away from them). It fades
+  by itself: `HINT_DISMISS_MS` (6s) after the ship appears, or as soon as the
+  reader scrolls more than `HINT_SCROLL_PX`, whichever comes first (changed
+  Dec 31, 2026: it used to wait for 10s of held W/A/S/D, so for anyone who
+  only scrolled it covered headings for the whole visit). Time is counted
+  per frame, so a background tab doesn't use it up. `start()` resets
+  `hintShownMs`, `hintScrollY` and `hintDismissed` every time (including
+  manual relaunch via the toggle), so landing and flying again always shows
+  the hint fresh - don't let that regress to "once per page load" again.
+  It hides with `visibility`, not `display`, or the fade doesn't play.
 - Ship handling speed: `ACCEL`/`MAX_SPEED` were halved once already (0.7->0.35,
   9->4.5) per feedback that default felt too fast to control precisely.
 - **Asteroids**: small jagged rocks (`makeAsteroid()`) scattered across the

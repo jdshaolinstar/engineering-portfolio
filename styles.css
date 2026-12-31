@@ -596,7 +596,7 @@ body.lightbox-open { overflow: hidden; }
 .pilot-canvas.is-active { display: block; }
 
 .pilot-hint {
-  display: none;
+  visibility: hidden;
   position: fixed;
   top: 84px; left: 50%;
   transform: translateX(-50%);
@@ -614,10 +614,10 @@ body.lightbox-open { overflow: hidden; }
   padding: 8px 16px;
   border-radius: 16px;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s ease, visibility 0.4s;
   pointer-events: none;
 }
-.pilot-hint.is-visible { display: block; opacity: 1; }
+.pilot-hint.is-visible { visibility: visible; opacity: 1; }
 
 .media.is-buzzed {
   outline: 2px solid var(--cyan);

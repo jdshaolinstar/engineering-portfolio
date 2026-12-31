@@ -16,13 +16,16 @@
   let tick = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   let lastFrameTime = null;
-  let wasdActiveMs = 0;
+  let hintShownMs = 0;
+  let hintScrollY = 0;
   let hintDismissed = false;
   let asteroidMax = 0;
   let asteroidDocHeight = 0;
   let asteroidRespawnMs = 0;
 
-  const HINT_DISMISS_MS = 10000;
+  // The hint sits over the page, so it fades after a few seconds or as soon as the reader scrolls.
+  const HINT_DISMISS_MS = 6000;
+  const HINT_SCROLL_PX = 80;
 
   const ACCEL = 0.35;
   const FRICTION = 0.9;
@@ -157,9 +160,9 @@
     lastFrameTime = now;
 
     const flying = keys.has('w') || keys.has('a') || keys.has('s') || keys.has('d');
-    if (flying && !hintDismissed) {
-      wasdActiveMs += dt;
-      if (wasdActiveMs >= HINT_DISMISS_MS) {
+    if (!hintDismissed) {
+      hintShownMs += Math.min(dt, 100); // a background tab must not use up the time
+      if (hintShownMs >= HINT_DISMISS_MS || Math.abs(window.scrollY - hintScrollY) > HINT_SCROLL_PX) {
         hintDismissed = true;
         hint.classList.remove('is-visible');
       }
@@ -388,7 +391,8 @@
     canvas.classList.add('is-active');
     toggle.textContent = '🛬 Land';
     toggle.setAttribute('aria-pressed', 'true');
-    wasdActiveMs = 0;
+    hintShownMs = 0;
+    hintScrollY = window.scrollY;
     hintDismissed = false;
     hint.classList.add('is-visible');
 
