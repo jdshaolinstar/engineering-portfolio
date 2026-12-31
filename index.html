@@ -66,13 +66,22 @@
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">Selected work</p>
-        <h2>AI agents, spatial video, VR and production 3D.</h2>
+        <h2 class="when-all">AI agents, spatial video, VR and production 3D.</h2>
+        <h2 class="when-hand">Projects I wrote by hand, before AI coding agents.</h2>
+      </div>
+
+      <div class="era" id="hand-coded">
+        <div class="era__switch" role="group" aria-label="Which projects to show" hidden>
+          <button type="button" data-era-show="all" aria-pressed="true">All projects</button>
+          <button type="button" data-era-show="hand" aria-pressed="false">Hand-coded only</button>
+        </div>
+        <p class="era__note">Eight of these projects date from 2019 to 2024, before AI coding agents. I wrote them from scratch, with little or no AI help. Since 2025 I also work with coding agents.</p>
       </div>
 
       <div class="feature-list">
 
         <!-- Yakimo -->
-        <article class="project flagship" data-reveal>
+        <article class="project flagship" data-era="agents" data-reveal>
           <div class="flagship__top">
             <div class="project__media">
               <div class="media" data-provider="video" data-embed-src="assets/video/yakimo-live-meeting.mp4" data-title="Two Yakimo agents hold a live meeting">
@@ -198,6 +207,7 @@
           <div class="project__body">
             <p class="project__eyebrow">Machine learning · 2.5D spatial video</p>
             <h3 class="project__title">AI Video Matting Service</h3>
+            <p class="project__meta">2024 · hand-coded</p>
             <p class="project__desc">An AI video processing server built on Segment Anything 2. It converts an ordinary flat video into a 2.5D spatial video. It doesn't use Apple's implementation: I wrote this spatial-video pipeline from scratch. The components feed into a larger holographic project.</p>
             <ul class="project__stack">
               <li>Segment Anything 2</li><li>WebGL</li><li>Shaders</li><li>Django</li><li>Docker</li><li>AWS</li><li>React</li><li>TypeScript</li><li>Python</li>
@@ -235,6 +245,7 @@
           <div class="project__body">
             <p class="project__eyebrow">Unity · Oculus Quest · C#</p>
             <h3 class="project__title">Hululuup VR Game</h3>
+            <p class="project__meta">2023 · hand-coded</p>
             <p class="project__desc">A VR game where the goal is to fly through as many hoops as possible, built on a multiplayer backend I wrote in Django. The standout piece is the in-VR level creator: players build their own hoop levels by drawing directly with their VR controllers, then play them back immediately.</p>
             <ul class="project__stack">
               <li>Unity</li><li>C#</li><li>Oculus Quest</li><li>Django</li><li>Multiplayer</li>
@@ -243,7 +254,7 @@
         </article>
 
         <!-- 3D Cloud Room Planner -->
-        <article class="project project--feature project--reverse" data-reveal>
+        <article class="project project--feature project--reverse" data-era="agents" data-reveal>
           <div class="project__media">
             <div class="media" data-provider="image">
               <img class="media__image" src="assets/3dcloud-roomplanner.png" alt="3D Cloud room planner interface showing a furnished living room configurator">
@@ -252,6 +263,7 @@
           <div class="project__body">
             <p class="project__eyebrow">Enterprise · WebGL · Babylon.js</p>
             <h3 class="project__title">3D Cloud Room Planner</h3>
+            <p class="project__meta">2025</p>
             <p class="project__desc">Software engineer for 3DCloud.com / Programming.com. Room Planner is a 3D product and room configurator used by large retailers including The Home Depot, Lowe's, Macy's, La-Z-Boy, Ashley and Howdens. I implemented new features, debugged production codebases, and updated the platform for live enterprise clients.</p>
             <ul class="project__stack">
               <li>TypeScript</li><li>Babylon.js</li><li>WebGL</li><li>Frontend 3D / UI</li>
@@ -264,7 +276,7 @@
     </div>
   </section>
 
-  <section class="section section--alt" id="hackathons">
+  <section class="section section--alt" id="hackathons" data-era="agents">
     <div class="wrap">
       <div class="project project--feature hack-lead" data-reveal>
         <div class="project__media">
@@ -280,6 +292,7 @@
           <h2>Twelve hackathon builds in 46 days.</h2>
           <p class="project__desc">Between November 3 and December 18, 2026, I built twelve projects at hackathons. Ten were solo, and most took a day or less. Most of them test an idea about AI agents: what they should be allowed to do, how to check their work, and what happens when they crash.</p>
           <p class="project__desc">Every project has its code on GitHub.</p>
+          <a class="project__link" href="#hand-coded">See the projects I wrote by hand, before AI coding agents</a>
         </div>
       </div>
 
@@ -519,12 +532,12 @@
     <div class="wrap">
       <div class="section__head" data-reveal>
         <p class="eyebrow">More builds</p>
-        <h2>Seven more projects in commerce, mobile, social and XR.</h2>
+        <h2><span class="when-all">Seven</span><span class="when-hand">Six</span> more projects in commerce, mobile, social and XR.</h2>
       </div>
 
       <div class="grid">
 
-        <article class="project project--compact" data-reveal>
+        <article class="project project--compact" data-era="agents" data-reveal>
           <div class="project__media">
             <div class="media" data-provider="youtube" data-embed-src="https://www.youtube.com/embed/jIXyMVibhSw?autoplay=1&rel=0" data-title="WebXR AI Whiteboard demo">
               <button type="button" class="media__play" aria-label="Play video: WebXR AI Whiteboard demo">
@@ -535,6 +548,7 @@
           </div>
           <div class="project__body">
             <h3 class="project__title">WebXR AI Whiteboard</h3>
+            <p class="project__meta">2025</p>
             <p class="project__desc">A WebXR whiteboard with AI integration, compatible with Quest 3 and regular desktop browsers, plus support for the Logitech MX stylus.</p>
             <ul class="project__stack">
               <li>WebXR</li><li>Django</li><li>React</li>
@@ -553,6 +567,7 @@
           </div>
           <div class="project__body">
             <h3 class="project__title">Hololoop Shops</h3>
+            <p class="project__meta">2023 · hand-coded</p>
             <p class="project__desc">A virtual commerce platform built primarily in Unity, with separate customer and merchant sides. Merchants bring in Shopify products, brand the space, and upload custom models; shoppers get multiplayer and chat, in-browser, VR, and on mobile.</p>
             <ul class="project__stack">
               <li>Unity</li><li>Shopify API</li><li>Django</li><li>GraphQL</li><li>AWS</li>
@@ -571,6 +586,7 @@
           </div>
           <div class="project__body">
             <h3 class="project__title">Foodsnapz AI</h3>
+            <p class="project__meta">2023 · hand-coded</p>
             <p class="project__desc">Snap a photo of a meal and the app analyzes its contents, logs your diet history, and becomes a chat-based dietary assistant that gives recommendations, all in the browser.</p>
             <ul class="project__stack">
               <li>OpenAI API</li><li>Django</li><li>React</li><li>GraphQL</li>
@@ -589,6 +605,7 @@
           </div>
           <div class="project__body">
             <h3 class="project__title">Resume Sensei AI</h3>
+            <p class="project__meta">2024 · hand-coded</p>
             <p class="project__desc">Upload a resume and a job description; it rewrites your resume to align with the role, styled with real templates. Once it's done, a voice-based AI interview coach quizzes you on the specific role using RAG over your finished resume.</p>
             <ul class="project__stack">
               <li>OpenAI</li><li>AI voice</li><li>RAG</li><li>Vector DB / Postgres</li>
@@ -615,6 +632,7 @@
           </div>
           <div class="project__body">
             <h3 class="project__title">QSeeme</h3>
+            <p class="project__meta">2019 · hand-coded</p>
             <p class="project__desc">A QR contact app for iOS and Android. Scan someone's code to store and share their links (PayPal, Instagram, Messenger, and more). Paired with physical merchandise: uniquely manufactured QR bracelets and cards where only authorized codes work.</p>
             <ul class="project__stack">
               <li>React Native</li><li>Django</li><li>GraphQL</li><li>Digital ID</li>
@@ -657,6 +675,7 @@
           </div>
           <div class="project__body">
             <h3 class="project__title">D2Chill (Down to Chill)</h3>
+            <p class="project__meta">2021 · hand-coded</p>
             <p class="project__desc">An all-purpose friend-finder and hangout app. Mark yourself "down to chill" and use Walkie Talkie mode, find-your-friend-on-a-map mode, or drop an audio post. A native VR/WebXR version is in progress on a classified headset build.</p>
             <ul class="project__stack">
               <li>WebRTC</li><li>Maps API</li><li>QR design</li><li>AWS</li>
@@ -675,6 +694,7 @@
           </div>
           <div class="project__body">
             <h3 class="project__title">Hololoop Podz</h3>
+            <p class="project__meta">2024 · hand-coded</p>
             <p class="project__desc">A VR podcast and shopping platform for Quest 3 and Apple Vision Pro. Watch holographic, spatial-video, and volumetric podcasts, with an ecommerce layer built in.</p>
             <ul class="project__stack">
               <li>Spatial video</li><li>Volumetric</li><li>Ecommerce</li>

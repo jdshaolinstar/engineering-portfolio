@@ -69,6 +69,36 @@
     );
   }
 
+  /* "Hand-coded only" switch. #hand-coded in the address opens the page with it on. */
+  const eraSwitch = document.querySelector('.era__switch');
+  if (eraSwitch) {
+    const showEra = (hand) => {
+      document.documentElement.classList.toggle('is-hand-coded', hand);
+      eraSwitch.querySelectorAll('button').forEach((b) =>
+        b.setAttribute('aria-pressed', String((b.dataset.eraShow === 'hand') === hand))
+      );
+    };
+    const fromAddress = () => {
+      if (location.hash === '#hand-coded') showEra(true);
+      else if (location.hash === '#hackathons') showEra(false); // that section is hidden by the switch
+    };
+    eraSwitch.hidden = false;
+    eraSwitch.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const hand = b.dataset.eraShow === 'hand';
+      showEra(hand);
+      history.replaceState(null, '', hand ? '#hand-coded' : location.pathname + location.search);
+    });
+    // Before the browser scrolls: a link into a hidden section must bring the section back first
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href="#hackathons"], a[href="#hand-coded"]');
+      if (a) showEra(a.hash === '#hand-coded');
+    });
+    window.addEventListener('hashchange', fromAddress);
+    fromAddress();
+  }
+
   /* Scroll reveal */
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (!reduceMotion && 'IntersectionObserver' in window) {

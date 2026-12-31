@@ -47,6 +47,21 @@ Deploy = push to `main`. GitHub Pages serves the repo root directly, no CI/build
 - **Résumé**: `jermaine-dennis-ai-engineer.pdf` is the December 2026 two-page version. Sources:
   `Documents/resumes/Jermaine Dennis AI Engineer Resume 12 2026` (.docx and .pdf).
 
+## Hand-coded projects switch (December 31, 2026)
+
+Jermaine's request: people may wonder if he can code or only vibe codes, so the older projects say so.
+
+- A project counts as **hand-coded** if it was built before 2025, i.e. before AI coding agents. He
+  says those used little or no AI help. Eight: QSeeme 2019, D2Chill 2021, Hululuup, Hololoop Shops
+  and Foodsnapz 2023, Resume Sensei, Podz and Video Matting 2024. Years come from the demo videos'
+  upload dates, and from commits for Hululuup (Dec 2022) and Video Matting (Aug 2024).
+- Say "before AI coding agents", not "before AI": ChatGPT already existed for the 2023-24 ones.
+- Everything else has `data-era="agents"` and is hidden by the switch (`.is-hand-coded` on `<html>`,
+  set in `script.js`), including the whole hackathon section. A new project gets that attribute.
+  If the number of hand-coded projects changes, change "Eight" in the note and "Six"/"Seven" in the
+  `#more-work` heading.
+- `#hand-coded` in the address opens the page with the switch on. The résumé links to it.
+
 ## Design system
 
 - **Palette:** near-black ink (`--ink #0b0d10`) + warm paper text (`--paper
