@@ -19,6 +19,8 @@ site/
   pilot.js               opt-in "fly the page" easter egg (see below)
   assets/
     *.png/*.jpg           real project screenshots pulled from the old Wix site
+    video/                 Yakimo and hackathon recordings, 720p copies (about 110 MB in all)
+    posters/               one 960x540 poster per video, same file name; share.jpg = link preview
     resumes/
       jermaine-dennis-ai-engineer.pdf   PRIMARY — linked from nav + contact
       jermaine-dennis-fullstack.pdf     unlisted — direct-link only, for
@@ -26,6 +28,24 @@ site/
 ```
 
 Deploy = push to `main`. GitHub Pages serves the repo root directly, no CI/build.
+
+## December 31, 2026 update: Yakimo, hackathons, SuperJay2
+
+- **Yakimo** is now the full-width first project (`.flagship`): one lead video, six short ones, and
+  what was engineered. The old cartoon-style video and the separate Event Matcher card are gone.
+- **Hackathons** (`#hackathons`): the reel, six big entries, six small rows. Facts come from the
+  `cheat-sheet.md` files in `marketing/library/7-hackathons/`. Say **12 builds in 46 days**
+  (Nov 3 to Dec 18), ten solo. **Always credit:** Elfworld was built with Miguel Tillis Jr.,
+  Dress Rehearsal with Thom. Numbers from simulations are described as simulated.
+- **Videos are hosted here**, not linked from yakimo.co, so they can't break when that site
+  changes. New one: 1280 wide, H.264 CRF 26, faststart, poster 960x540, keep it under 25 MB.
+- **SuperJay2** (the owner's own Yakimo agent) walks on the page: the loader script at the end of
+  `index.html`. Its settings are on Yakimo under Websites, "Engineering portfolio"; it only
+  works on `jdshaolinstar.github.io`. It knows the facts in the Yakimo repo's
+  `docs/marketing/about-jermaine.md`. Any link with `data-ask-agent` opens its chat, and falls
+  back to yakimo.co/superjay2.
+- **Résumé**: `jermaine-dennis-ai-engineer.pdf` is the December 2026 two-page version. Sources:
+  `Documents/resumes/Jermaine Dennis AI Engineer Resume 12 2026` (.docx and .pdf).
 
 ## Design system
 
@@ -66,7 +86,7 @@ Deploy = push to `main`. GitHub Pages serves the repo root directly, no CI/build
   etc., never customized). Real links now: LinkedIn
   (`linkedin.com/in/jermaine-dennis-813212a/`) in nav + footer, and the two
   live Yakimo products linked directly from the Yakimo AI Agents card:
-  `yakimo.co/superjay` (his own agent) and `yakimo.co/remi` (photoreal agent).
+  `yakimo.co/superjay2` (Jermaine's own agent) and `yakimo.co/remi` (photoreal agent).
 - Style rule from Jermaine: avoid em dashes in body copy (reads as AI-written).
   Watch for this in future edits — grep for `—` before finishing a copy pass.
 
@@ -81,7 +101,9 @@ wanted it as the default entry experience. Still fully skipped under
 normal scrolling/clicking — everything still works with the mouse/scroll
 wheel exactly as if pilot mode didn't exist.
 
-- Toggle button bottom-right: "🚀 Fly the page" / "🛬 Land" → click to
+- Keys typed in a text field, shortcuts such as Ctrl+S, and Enter on a focused link are left alone
+  (`belongsToPage`). SuperJay2's chat is in a shadow root, so check `composedPath()[0]`, not `e.target`.
+- Toggle button bottom-left (SuperJay2 starts in the bottom-right corner): "🚀 Fly the page" / "🛬 Land" → click to
   manually stop or relaunch (auto-start only fires once, at page load).
 - **W A S D** — fly a small canvas-drawn ship around; A/D and W/S apply
   spring/friction physics (`ACCEL`/`FRICTION`/`MAX_SPEED` constants). Ship

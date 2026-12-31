@@ -90,7 +90,18 @@
     }
   }
 
+  // Keys that belong to the page, not the ship: typing (also in SuperJay2's chat, which lives in a shadow
+  // root, so e.target is not enough), shortcuts such as Ctrl+S, and Enter on a link reached with Tab.
+  function belongsToPage(e) {
+    const el = e.composedPath()[0];
+    if (e.ctrlKey || e.metaKey || e.altKey) return true;
+    if (!(el instanceof Element)) return false;
+    if (el.matches('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return true;
+    return e.key === 'Enter' && el.matches('a, button') && el.matches(':focus-visible');
+  }
+
   function onKeyDown(e) {
+    if (belongsToPage(e)) return;
     if (e.key === 'Escape') {
       stop();
       return;

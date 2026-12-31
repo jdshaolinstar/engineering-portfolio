@@ -42,8 +42,8 @@ body {
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
-p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
 ul { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
@@ -241,6 +241,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: block; width: 100%; height: 100%;
   padding: 0;
 }
+/* Our own recordings are the point: show them at full colour */
+.media[data-provider="video"] .media__play img { filter: none; }
+.media[data-provider="video"] .media__play:hover img { filter: brightness(0.85); }
 .media__play img {
   width: 100%; height: 100%; object-fit: cover;
   transition: transform 0.35s ease, filter 0.35s ease;
@@ -337,7 +340,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 40px 32px;
 }
 .project--compact .project__title { font-size: 1.18rem; margin: 18px 0 10px; }
@@ -345,11 +348,80 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .reel-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   gap: 40px 32px;
 }
 .project--reel .project__title { font-size: 1.24rem; margin: 18px 0 10px; }
 .project--reel .project__desc { color: var(--dim); }
+
+/* ---------------------------------------------------
+   Yakimo (full-width project)
+--------------------------------------------------- */
+.flagship__top {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 44px;
+  align-items: center;
+}
+.flagship .project__title { font-size: clamp(1.5rem, 2.4vw, 1.95rem); line-height: 1.22; }
+.flagship .project__desc { margin-bottom: 16px; }
+.clips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+  margin: 48px 0;
+}
+.clip h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin: 14px 0 4px; }
+.clip p { color: var(--dim); font-size: 0.94rem; }
+.built {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px 24px;
+  margin: 0 0 30px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.built dt { font-family: var(--font-display); font-weight: 600; margin-bottom: 4px; }
+.built dd { margin: 0; color: var(--dim); font-size: 0.94rem; }
+
+/* ---------------------------------------------------
+   Hackathons
+--------------------------------------------------- */
+.hack-lead { margin-bottom: 72px; }
+.hack-lead h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.12; margin-bottom: 20px; }
+.hack-lead .project__desc:last-child { margin-bottom: 0; }
+.project__meta { color: var(--amber); font-size: 0.88rem; margin: -4px 0 10px; }
+.project__meta a { text-underline-offset: 3px; }
+.project__meta strong { color: var(--paper); font-weight: 600; }
+.hack-rows {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 40px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line-bright);
+}
+.hack-row { display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: start; }
+.hack-row h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.hack-row p { color: var(--dim); font-size: 0.92rem; }
+.hack-row .project__meta { color: var(--amber); font-size: 0.84rem; }
+.hack-row .project__link { margin-top: 8px; font-size: 0.8rem; }
+.hack-row .media__icon { width: 40px; height: 40px; font-size: 0.8rem; }
+
+@media (max-width: 980px) {
+  .hack-rows { grid-template-columns: 1fr; }
+  .clips, .built { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) { .flagship__top { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 560px) {
+  .clips, .built { grid-template-columns: 1fr; }
+  .clip { display: grid; grid-template-columns: 130px 1fr; gap: 0 16px; }
+  .clip .media { grid-row: 1 / 3; align-self: start; }
+  .clip h4 { margin: 0 0 4px; }
+  .clip .media__caption, .hack-row .media__caption { display: none; }
+  .clip .media__icon { width: 40px; height: 40px; font-size: 0.8rem; }
+  .hack-row { grid-template-columns: 130px 1fr; gap: 16px; }
+}
 
 /* ---------------------------------------------------
    Skills
@@ -494,7 +566,7 @@ body.lightbox-open { overflow: hidden; }
 .pilot-toggle {
   display: none;
   position: fixed;
-  right: 24px; bottom: 24px;
+  left: 24px; bottom: 24px; /* left: SuperJay2 starts out in the bottom-right corner */
   z-index: 500;
   font-family: var(--font-mono);
   font-size: 0.82rem;

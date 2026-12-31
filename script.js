@@ -120,6 +120,17 @@
     });
   }
 
+  /* "Ask my AI agent": opens SuperJay2's chat on this page; without it, the link goes to its own page */
+  document.querySelectorAll('[data-ask-agent]').forEach((link) =>
+    link.addEventListener('click', (e) => {
+      const walker = document.querySelector('[data-yakimo-walker]');
+      const chat = walker && walker.shadowRoot && walker.shadowRoot.querySelector('button[aria-label^="Chat with"]');
+      if (!chat) return;
+      e.preventDefault();
+      if (!walker.shadowRoot.querySelector('.chat')) chat.click();
+    })
+  );
+
   /* Footer year */
   const yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
