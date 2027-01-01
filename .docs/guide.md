@@ -53,7 +53,8 @@ Jermaine's request: people may wonder if he can code or only vibe codes, so the 
 
 - A project counts as **hand-coded** if it was built before 2025. Jermaine's cutoff is when serious
   everyday users started vibe coding (early 2025). The ChatGPT copy-and-paste years before it count
-  as hand-coded, because they still took real engineering skill. Eight: QSeeme 2019, D2Chill 2021, Hululuup, Hololoop Shops
+  as hand-coded, because they still took real engineering skill. One later exception, on his word:
+  WebXR AI Whiteboard (2025), labeled "80–90% hand-coded". Nine in all. The other eight: QSeeme 2019, D2Chill 2021, Hululuup, Hololoop Shops
   and Foodsnapz 2023, Resume Sensei, Podz and Video Matting 2024. Years come from the demo videos'
   upload dates, and from commits for Hululuup (Dec 2022) and Video Matting (Aug 2024).
 - Say "before vibe coding" or "before AI coding agents", never "before AI" or "no AI help": ChatGPT
@@ -62,8 +63,8 @@ Jermaine's request: people may wonder if he can code or only vibe codes, so the 
   checkable results. Keep both saying the same facts (seven years of engineering, 2nd place, retailers).
 - Everything else has `data-era="agents"` and is hidden by the switch (`.is-hand-coded` on `<html>`,
   set in `script.js`), including the whole hackathon section. A new project gets that attribute.
-  If the number of hand-coded projects changes, change "Eight" in the note and "Six"/"Seven" in the
-  `#more-work` heading.
+  If the number of hand-coded projects changes, change "Nine" and "Eight" in the
+  note, and the résumé's "Videos of all nine".
 - `#hand-coded` in the address opens the page with the switch on. The résumé links to it.
 
 ## Design system
